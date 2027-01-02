@@ -18,14 +18,14 @@ SLOT="0"
 PROPERTIES="live"
 
 DEPEND="
+	dev-libs/libdesider
 	gui-libs/gtk:4[wayland]
 	sys-libs/pam
 "
 RDEPEND="${DEPEND}
 	acct-group/desider
 	acct-user/desider
-	dev-libs/libdesider-animation
-	dev-libs/weston[drm,gles2,kiosk]
+	x11-misc/desider-compositor
 	media-fonts/noto-cjk
 	media-libs/mesa
 	sys-apps/dbus
@@ -36,11 +36,6 @@ BDEPEND="virtual/pkgconfig"
 
 src_unpack() {
 	git-r3_src_unpack
-
-	# Cargo.toml refers to libdesider by path (../libdesider)
-	git-r3_fetch "https://github.com/playthe218/libdesider.git" refs/heads/main
-	git-r3_checkout "https://github.com/playthe218/libdesider.git" "${WORKDIR}/libdesider"
-
 	cargo_live_src_unpack
 }
 
@@ -62,10 +57,10 @@ src_install() {
 	fi
 
 	dopamd pam/desider-display-manager pam/desider-greeter \
-		pam/desider-session pam/desider-session-x11
+		pam/desider-session
 
 	insinto /etc/desider
-	doins config/desider-display-manager.conf compositor/weston.ini
+	doins config/desider-display-manager.conf
 
 	systemd_dounit systemd/desider-display-manager.service
 

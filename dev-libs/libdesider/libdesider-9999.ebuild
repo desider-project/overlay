@@ -30,6 +30,11 @@ src_unpack() {
 }
 
 src_install() {
+	local src="${ED}/usr/src/desider/libdesider"
+	dodir /usr/src/desider/libdesider
+	cp -r Cargo.toml Cargo.lock build.rs src resources include tests \
+		README.md WIDGETS.md LICENSE "${src}/" || die
+
 	local so="libdesider.so" full="libdesider.so.0.3.0"
 
 	newlib.so "$(cargo_target_dir)/${so}" "${full}"

@@ -27,6 +27,10 @@ src_unpack() {
 }
 
 src_install() {
+	local src="${ED}/usr/src/desider/libdesider-animation"
+	dodir /usr/src/desider/libdesider-animation
+	cp -r Cargo.toml Cargo.lock src README.md LICENSE "${src}/" || die
+
 	dolib.so "$(cargo_target_dir)/libdesider_animation.so"
 	einstalldocs
 }

@@ -18,6 +18,7 @@ SLOT="0"
 PROPERTIES="live"
 
 DEPEND="
+	dev-libs/libdesider
 	gui-libs/gtk:4[wayland]
 	sys-libs/pam
 	x11-libs/pango
@@ -27,11 +28,6 @@ BDEPEND="virtual/pkgconfig"
 
 src_unpack() {
 	git-r3_src_unpack
-
-	# Cargo.toml refers to libdesider by path (../libdesider)
-	git-r3_fetch "https://github.com/playthe218/libdesider.git" refs/heads/main
-	git-r3_checkout "https://github.com/playthe218/libdesider.git" "${WORKDIR}/libdesider"
-
 	cargo_live_src_unpack
 }
 
